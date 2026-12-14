@@ -1,0 +1,166 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+:root {
+  --paper: #faf8f1;
+  --ink: #1c2b3a;
+  --faint: #626967;
+  --line: #dcdacf;
+  --red: #bf432c;
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  font: 16px/1.54 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+* {box-sizing: border-box}
+body, p, h1, h2, h3 {margin: 0}
+[hidden], .symbols {display: none !important}
+body {overflow-wrap: anywhere}
+#source-note {white-space: pre-wrap; font: inherit}
+button, input, textarea {font: inherit; color: inherit}
+button, a {touch-action: manipulation}
+button, .filelink {cursor: pointer}
+button {border: 0; padding: 0; background: transparent}
+button, .brand, footer a, #privacy {display: inline-flex; align-items: center; justify-content: center; gap: 8px}
+button, a {transition: color .15s, background .15s, border-color .15s}
+button:hover, a:hover {color: var(--red)}
+button:disabled {cursor: wait; opacity: .65}
+a {color: inherit; text-underline-offset: 4px}
+.icon {width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none}
+:focus-visible {outline: 3px solid #9a702f; outline-offset: 4px}
+#shell {display: flex; flex-direction: column; width: min(calc(100% - 96px), 1152px); min-height: 100vh; min-height: 100svh; margin: auto}
+header, .row, footer, .tools {display: flex; align-items: center; justify-content: space-between; gap: 14px}
+header {padding: 30px 0}
+.brand {font: bold 31px/1 Georgia, serif; letter-spacing: -1.8px}
+.brand svg {width: 29px; color: var(--red)}
+header .brand, header button {white-space: nowrap; flex: none}
+.linebutton {padding: 9px 16px; border: 1px solid #c9c9bf; font-size: 14px; font-weight: 500; border-radius: 40px}
+.linebutton:hover {border-color: currentColor}
+.linebutton .icon {width: 16px}
+main {width: min(100%, 758px); margin: auto; padding: clamp(26px, 5vh, 76px) 0 60px}
+.hero {position: relative; display: grid; grid-template-columns: minmax(0,1fr) 30%; align-items: center; margin-bottom: 32px}
+#demos {display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; margin-bottom: 24px; color: var(--faint)}
+#demos a {text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent}
+#demos [aria-current] {color: var(--ink); border-color: var(--red); font-weight: 550}
+#invitation:empty {display: none}
+.intro {position: relative; z-index: 1}
+h1 {font: 400 clamp(54px, 6vw, 76px)/1.01 var(--serif); letter-spacing: -.056em; text-wrap: balance}
+h1 em {font-weight: 400; color: var(--red)}
+#title em {display: block}
+#invitation, #editor > p {font-size: 18px; line-height: 1.54; letter-spacing: -.25px; margin-top: 21px; max-width: 466px; color: #465157; white-space: pre-line}
+#art {width: 118%; margin-left: -10%; pointer-events: none}
+#art svg {display: block; width: 100%; overflow: visible}
+#art .everyday, #art.general .night {display: none}
+#art.general .everyday {display: block}
+#ask {padding: 21px 20px 16px 24px; background: #fffefa; border: 1px solid #cccabf; border-radius: 20px; box-shadow: 0 5px 13px #51412209,0 2px 3px #51412208}
+#ask:focus-within {border-color: #777b76; box-shadow: 0 0 0 3px #2539460c}
+#query {padding: 0; height: 40px; min-height: 40px; max-height: 200px; font-size: 21px; letter-spacing: -.35px; width: 100%; border: none; outline: 0; background: none; resize: none; display: block; line-height: 1.45; margin: 0 0 7px}
+textarea::placeholder, input::placeholder {color: #86877f; opacity: 1}
+#privacy {font-size: 13px; line-height: 1.35; color: var(--faint); gap: 6px}
+#privacy .icon {width: 15px; height: 15px}
+.action {padding: 12px 22px; border-radius: 42px; font-size: 15px; font-weight: 550; line-height: 1.4; color: #fff; background: var(--ink); gap: 12px; flex: none}
+.action:hover {color: white; background: #3c4c58}
+#submit {background: var(--red)}
+#submit:hover {background: #97351f}
+#suggestions {margin-top: 32px}
+#suggestions h2, .kicker {font-size: 12px; letter-spacing: .095em; text-transform: uppercase; font-weight: 600; color: var(--faint); margin-bottom: 7px}
+#choices button {font-size: 17px; width: 100%; text-align: left; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--line); font-weight: 450; letter-spacing: -.22px}
+#choices .icon {color: var(--faint); margin-right: 4px}
+#choices button:hover svg {color: var(--red)}
+.tools {justify-content: start; flex-wrap: wrap; gap: 8px 26px; margin-top: 22px}
+.tools button, .quiet, .filelink {font-size: 14px; font-weight: 500; min-height: 38px}
+.tools .icon {width: 17px}
+#clear {margin-left: auto}
+footer {flex-wrap: wrap; color: var(--faint); font-size: 13px; margin-top: auto; padding: 18px 0 28px}
+footer a {gap: 5px; text-decoration: none}
+footer .icon {width: 14px}
+#reader.active .hero {display: block; margin-bottom: 26px; border-bottom: 1px solid var(--line); padding-bottom: 24px}
+.active #title {font-size: 40px; line-height: 1.12; margin: 0}
+.active #title em {display: inline}
+.active #invitation, .active #art, .active #suggestions {display: none}
+.turn {margin: 22px 0 28px}
+.turn h2 {font: 400 29px/1.24 var(--serif); letter-spacing: -.7px}
+.turn .kicker {margin-top: 18px; font-size: 11px; color: var(--red)}
+.turn p, #inside p {white-space: pre-line; font-size: 17px; line-height: 1.58; margin: 8px 0 16px; max-width: 66ch}
+.turn p {font-size: 18px}
+.turn .quiet, .quiet {color: var(--faint)}
+.turn details {font-size: 14px; color: #454f59}
+summary {cursor: pointer}
+.turn details p {font-size: 16px}
+#editor {max-width: 650px; margin: 0 auto}
+#editor h1 {margin-top: 18px; font-size: 56px}
+#editor > p {max-width: 100%}
+#editor .tools {margin: 13px 0 22px; justify-content: space-between}
+#editor .tools button {text-decoration: underline; text-underline-offset: 4px}
+input, textarea, #inside textarea {display: block; width: 100%; border-radius: 10px; color: var(--ink); padding: 11px 14px; background: #fffefa; border: 1px solid #cbcabc; margin-top: 6px; font-size: 16px; font-weight: 400; resize: vertical}
+fieldset {min-width: 0; border: none; padding: 0; margin: 0}
+label {display: block; font-weight: 550; font-size: 15px; margin: 18px 0}
+.pair {margin: 14px 0; border-top: 1px solid var(--line)}
+.pair label:last-of-type {margin-bottom: 4px}
+.pair:only-child .remove {display: none}
+.warning, #inside p.warning {color: var(--faint); font-size: 14px; margin: 20px 0}
+#error, #inside .error {color: #a13a28; margin: 10px 0}
+.filelink {text-decoration: underline; text-underline-offset: 4px}
+#file {border: 0; padding: 0; background: none; font-size: 14px}
+#preview {margin: 0 0 32px; padding-bottom: 18px; border-bottom: 1px solid var(--line)}
+#preview .row {justify-content: end}
+dialog {width: min(620px, calc(100vw - 28px)); max-height: 86dvh; background: var(--paper); border: none; padding: 28px; border-radius: 20px; color: var(--ink); box-shadow: 0 20px 100px #101a2633}
+dialog::backdrop {background: #18243165}
+dialog > .row {margin-bottom: 18px}
+dialog h2 {font: 400 33px/1.05 var(--serif); letter-spacing: -1.2px}
+dialog h3 {font-size: 18px; margin-top: 21px}
+#closeDialog {min-width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%}
+#inside textarea {margin-bottom: 20px; font-size: 15px}
+#inside .tools {margin-top: 12px}
+body:has(dialog[open]) {overflow: hidden}
+@media(max-width:760px) {
+  #shell {width: calc(100% - 44px)}
+  main {padding: 26px 0 46px}
+  header {padding: 21px 0}
+  h1 {font-size: clamp(38px, 8.4vw, 57px)}
+  .brand {font-size: 27px}
+  .brand svg {width: 25px}
+  .hero {display: block; margin-bottom: 23px}
+  #title {width: 72%; min-height: 27vw; display: flex; flex-direction: column; justify-content: center}
+  #reader.active #title {display: block; min-height: auto; width: 100%; font-size: 32px}
+  #invitation {max-width: 100%; font-size: 16px; margin-top: 16px}
+  #art {position: absolute; right: -1%; width: 36%; top: -2%}
+  #ask {padding: 17px 14px 13px 17px; border-radius: 16px}
+  #query {font-size: 18px; margin-bottom: 5px}
+  #privacy {font-size: 12px}
+  #submit {padding: 11px 16px; gap: 7px}
+  #choices button {font-size: 16px; padding: 13px 0}
+  #suggestions {margin-top: 28px}
+  #suggestions h2 {font-size: 11px}
+  .tools {column-gap: 19px; margin-top: 17px}
+  .tools button, .quiet {min-height: 44px}
+  #editor h1 {font-size: 42px}
+  .linebutton {font-size: 13px; padding: 9px 13px; min-height: 42px}
+  dialog {padding: 20px}
+  footer {font-size: 12px; padding-bottom: 18px}
+  #clear {margin-left: 0}
+}
+@media(max-width:430px) {
+  #demos {font-size: 12px; column-gap: 14px; justify-content: space-between; margin-bottom: 16px}
+  #title {font-size: 8.9vw; min-height: 29vw}
+  #art {width: 37%; top: 0}
+  .tools {column-gap: 15px}
+  .tools button {font-size: 13px; gap: 6px}
+  footer {gap: 8px}
+}
+@media(max-width:360px) {
+  #demos {column-gap: 8px}
+  #shell {width: calc(100% - 32px)}
+  .brand {font-size: 24px; gap: 6px}
+  header .linebutton {font-size: 12px; padding: 8px 10px; gap: 5px}
+  #privacy {font-size: 11.5px}
+}
+@media(min-width:761px) {main:has(#demos:not([hidden])) {padding-top: 0}}
+@media(min-width:761px) and (max-height:850px) {
+  header {padding: 20px 0}
+  main {padding: 12px 0 28px}
+  .hero {margin-bottom: 20px}
+  #suggestions {margin-top: 25px}
+  #choices button {padding-block: 11px}
+  .tools {margin-top: 14px}
+  footer {padding: 12px 0 18px}
+}

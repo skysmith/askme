@@ -1,27 +1,27 @@
-# New Year’s Eve *at Jamie’s*
+# Ask me *anything.*
 
-I want to get the people I love in one room before the year ends. Ask me anything you’d feel silly texting at midnight.
+Write down what matters to you. Share one link. People can ask about you, your work or your plans without worrying they’re interrupting.
 
-## Can I come empty-handed?
+## How does it work?
 
-Yes. Please come. I asked everyone to bring something so we’d have a little of everything on the table. If you’re short on time, money, or energy, skip the store. I’d much rather have you on my couch than one more bag of chips.
+You write a note. The person with the link asks a question and sees the relevant part in your words. An installed browser AI can help find the passage. Otherwise this page searches the text. For a conversation, take the note to any assistant you use.
 
-## What time should I get there?
+## What should I put in my note?
 
-Come by anytime after 8 pm on December 31. We’ll have soup around 9 and count down at midnight. If you’re getting off work late, I’ll save you a bowl. Leaving early is fine too.
+Start with the question someone might hesitate to ask you. Give them your real answer, including the reason behind it. What would you hate for them to misunderstand? What should they ask you directly? Only include things you’re comfortable making public.
 
-## Can I bring a friend?
+## Can I make one without an account?
 
-One extra person is welcome. If you can, let me know so I can count bowls. You don’t need to wait for a reply. Please check with me first for a bigger group.
+Yes. Choose “Make your own”, type your note or paste what you already have, then preview and copy your link. Making and reading notes here costs nothing. You can also save the page as a file. You don’t need an app, a login or a subscription.
 
-## What should I wear?
+## Who can see what I ask?
 
-Wear whatever makes you happy. Some of us will be dressed up, some in jeans. There’s no dress code. I’ll be wearing my sparkliest sweater and slippers.
+Your questions stay private on this device. The page doesn’t send them to the author. A shared link contains the entire public note, so anyone who gets it can read or forward the note. If you copy text to another service, its privacy rules apply.
 
-## What food and drinks will be there?
+## How can I change it?
 
-I’ll have soup, bread, sparkling cider and plenty of nonalcoholic drinks. Snacks or a dessert are welcome if you feel like bringing food. If you have an allergy, please check with me directly before relying on a dish.
+Each shared link contains a snapshot. Open the full note and edit a copy, then send a new link. Old links keep their original text. For a permanent address, put the saved page on a site you control and replace it when needed.
 
-## Where’s the party?
+## What if I want to talk to a person?
 
-My address is in your original invitation. If it got lost, text me directly. This page can’t contact me or record an RSVP.
+Ask the person who shared the note. Authors can include public links for email, texting, scheduling or further reading. Askme never sends a message, makes a booking or opens a file on your behalf.

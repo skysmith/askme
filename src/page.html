@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#faf8f1">
+<title>Askme · A note you can ask questions</title>
+<link rel="alternate" type="text/markdown" href="ASKME.md">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Cpath fill='%23cd432a' d='M25 1Q26 24 49 25Q26 26 25 49Q24 26 1 25Q24 24 25 1Z'/%3E%3C/svg%3E">
+<style>
+<!-- STYLE -->
+</style>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+  <symbol id="open" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v1.5"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+</svg>
+<div id="shell">
+<header>
+  <div class="brand"><svg viewBox="0 0 38 38" aria-hidden="true"><g stroke="currentColor" stroke-width="5.4"><path d="M19 0v38M0 19h38M5.56 5.56l26.88 26.88M5.56 32.44 32.44 5.56"/></g><circle cx="19" cy="19" r="4" fill="var(--paper)"/></svg>Askme</div>
+  <button id="make" class="linebutton"><svg class="icon"><use href="#plus"/></svg>Make your own</button>
+</header>
+<main>
+  <pre id="source-note"><!-- NOTE --></pre>
+  <noscript>Enable JavaScript to ask questions or open a note embedded in a shared link.</noscript>
+  <section id="broken" hidden>
+    <h1>That note didn’t open.</h1><p>The link may be incomplete or this browser may not support it. Ask for the full link or the plain text note.</p>
+    <button id="example" class="linebutton">Open the example</button>
+  </section>
+  <section id="reader" hidden>
+    <nav id="demos" aria-label="Example notes" hidden>
+      <a href="#" data-name="">Overview</a>
+      <a href="#about" data-name="about">A person</a>
+      <a href="#buyer-guide" data-name="buyer-guide">A business</a>
+      <a href="#party" data-name="party">A party</a>
+    </nav>
+    <div class="hero">
+      <div class="intro">
+        <h1 id="title"></h1>
+        <p id="invitation"></p>
+      </div>
+      <div id="art" aria-hidden="true"><!-- STAMP --></div>
+    </div>
+    <div id="turns" aria-live="polite" aria-relevant="additions"></div>
+    <form id="ask" autocomplete="off">
+      <textarea id="query" rows="1" aria-label="Ask a question" placeholder="What’s on your mind?" maxlength="700" required dir="auto" enterkeyhint="send"></textarea>
+      <div class="row">
+        <span id="privacy"><svg class="icon"><use href="#lock"/></svg><span id="mode">Your question stays on this device</span></span>
+        <button type="submit" class="action" id="submit">Ask <svg class="icon"><use href="#arrow"/></svg></button>
+      </div>
+    </form>
+    <div id="suggestions">
+      <h2>Things you might be wondering</h2>
+      <div id="choices"></div>
+    </div>
+    <div class="tools">
+      <button id="read"><svg class="icon"><use href="#book"/></svg>Read the full note</button>
+      <button id="take"><svg class="icon"><use href="#copy"/></svg>Use your own AI</button>
+      <button id="clear" hidden>Start over</button>
+    </div>
+  </section>
+  <section id="editor" hidden>
+    <button id="cancel" class="quiet"><svg class="icon"><use href="#back"/></svg>Back</button>
+    <h1>Make <em>your own</em></h1>
+    <p>A party, a project, a little about you. Write what you’d tell someone if they asked.</p>
+    <div class="tools">
+      <button id="interview">Have your AI interview you <svg class="icon"><use href="#open"/></svg></button>
+      <button id="toggleEditor">Paste a note</button>
+    </div>
+    <form id="setup" autocomplete="off">
+      <fieldset id="guided">
+        <label>What’s this for?<input id="subject" placeholder="Your name, a project or an invitation" required maxlength="120"></label>
+        <label>What do you want people to understand?<textarea id="intro" rows="3" placeholder="What matters to you, and why?" maxlength="1400"></textarea></label>
+        <div id="pairs"></div>
+        <button type="button" class="linebutton" id="add"><svg class="icon"><use href="#plus"/></svg>Add another question</button>
+      </fieldset>
+      <fieldset id="plain" hidden disabled>
+        <label>Plain text or Markdown<textarea id="raw" rows="11" required spellcheck="false" placeholder="Paste a few sentences. Use a # title and ## questions if you want suggested questions."></textarea></label>
+        <label class="filelink">Open a Markdown file<input type="file" id="file" accept=".md,.txt,text/plain,text/markdown"></label>
+      </fieldset>
+      <p class="warning">Anyone with your link can read, change a copy of, or forward the entire note. Leave out private details, addresses and access codes. Drafts stay in this tab until you leave.</p>
+      <div id="error" role="alert"></div>
+      <button class="action">Preview your page <svg class="icon"><use href="#arrow"/></svg></button>
+    </form>
+  </section>
+</main>
+<footer>
+  <span id="context"></span>
+  <a href="https://github.com/skysmith/askme" target="_blank" rel="noreferrer">Source on GitHub <svg class="icon"><use href="#open"/></svg></a>
+</footer>
+</div>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <div class="row"><h2 id="dialogTitle"></h2><button id="closeDialog" aria-label="Close"><svg class="icon"><use href="#close"/></svg></button></div>
+  <div id="inside"></div>
+</dialog>
+<template id="pair">
+  <fieldset class="pair">
+    <label>What might someone hesitate to ask?<input placeholder="Write it the way they’d say it" required maxlength="240"></label>
+    <label>What would you tell them?<textarea rows="3" placeholder="Give your answer and the reason behind it" required maxlength="4000"></textarea></label>
+    <button class="remove quiet" type="button">Remove question</button>
+  </fieldset>
+</template>
+<script id="data" type="application/json"><!-- DATA --></script>
+<script type="module">
+// Askme · AGPL-3.0-only · https://github.com/skysmith/askme
+<!-- CORE -->
+<!-- APP -->
+</script>
+</body>
+</html>

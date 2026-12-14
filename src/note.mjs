@@ -1,0 +1,107 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// The document is the public record. Questions and draft state live elsewhere.
+export const maxBytes = 24000
+const utf8 = new TextEncoder()
+const decoder = new TextDecoder('utf-8', { fatal: true })
+
+export function parseNote(text) {
+  if (utf8.encode(text).length > maxBytes) throw Error('Keep your note under 24 KB.')
+  const lines = text.trim().replace(/\r\n?/g, '\n').split('\n')
+  if (!text.trim()) throw Error('Write a note first.')
+  const title = /^#\s+\S/.test(lines[0]) ? lines.shift().slice(2).trim() : 'Ask me'
+  const body = lines.join('\n').trim()
+  if (!body) throw Error('Add a thought below your title.')
+  const [intro, ...blocks] = ('\n' + body).split(/\n##[ \t]+/)
+  if (!blocks.length) {
+    // A paragraph is enough. No special headings or format are required.
+    const sections = body.split(/\n\s*\n/).map(answer => ({question:'', answer}))
+    return {title, intro:'', sections, plain:true}
+  }
+  const sections = blocks.map(block => {
+    const [question, ...rest] = block.split('\n')
+    return {question:question.trim(), answer:rest.join('\n').trim()}
+  })
+  if (sections.some(s => !s.question || !s.answer)) throw Error('Give each heading an answer.')
+  return { title, intro: intro.trim(), sections }
+}
+
+export function writeNote({ title, intro, sections }) {
+  return ['# ' + title.trim(), intro.trim(),
+    ...sections.map(s => '## ' + s.question.trim() + '\n\n' + s.answer.trim())
+  ].filter(Boolean).join('\n\n') + '\n'
+}
+
+// Topic-independent fallback. Prefer a miss over a weak or ambiguous match.
+const stop = new Set('a am an and are as at be been but by can cannot cant come could did do does dont for from get go had has have he her here him his how i id if im in is it its just let like me my need of on or our please really should so some something still that the their them there they this to too us was we were what whats whether will with would you your'.split(' '))
+function words(input) {
+  const normalized = input.toLowerCase().normalize('NFKC').replace(/['’]/g, '')
+  return new Set((normalized.match(/[\p{L}\p{N}]+/gu) || []).filter(w => !stop.has(w)))
+}
+
+export function findSection(note, query) {
+  const exact = note.sections.find(s => s.question && s.question.toLowerCase() === query.trim().toLowerCase())
+  if (exact) return exact
+  const terms = words(query)
+  if (!terms.size) return null
+  const ranked = note.sections.map(section => {
+    const title = words(section.question), body = words(section.answer)
+    const hits = [...terms].filter(t => title.has(t) || body.has(t))
+    const score = hits.reduce((n,t) => n + (title.has(t) ? 1.5 : 1), 0)
+    return { section, hits, score }
+  }).sort((a,b) => b.score - a.score)
+  const [first, second] = ranked
+  if (!first.score || first.score === second?.score) return null
+  if (first.hits.length === 1 && terms.size > 1 && second?.score) return null
+  return first.section
+}
+
+// Bound input and decoded output. A fragment is public, untrusted input.
+async function transform(bytes, stream) {
+  const reader = new Blob([bytes]).stream().pipeThrough(stream).getReader()
+  const parts = []
+  let length = 0
+  while (true) {
+    const { value, done } = await reader.read()
+    if (done) break
+    length += value.length
+    if (length > maxBytes) {
+      await reader.cancel()
+      throw Error('Note is too large.')
+    }
+    parts.push(value)
+  }
+  return new Uint8Array(await new Blob(parts).arrayBuffer())
+}
+
+export async function pack(text) {
+  parseNote(text)
+  const raw = utf8.encode(text)
+  let bytes = raw
+  if (typeof CompressionStream !== 'undefined') {
+    try {
+      const compressed = await transform(raw, new CompressionStream('deflate'))
+      if (compressed.length < raw.length) bytes = compressed
+    } catch { /* Plain UTF-8 is also portable. */ }
+  }
+  const data = btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+  return (bytes === raw ? '#t1.' : '#n1.') + data
+}
+
+export async function unpack(fragment) {
+  if (fragment.length > 32004 || !/^#[nt]1\.[\w-]+$/.test(fragment)) throw Error('Invalid link.')
+  const raw = atob(fragment.slice(4).replace(/-/g, '+').replace(/_/g, '/'))
+  let bytes = Uint8Array.from(raw, c => c.charCodeAt(0))
+  if (fragment.startsWith('#n1.')) bytes = await transform(bytes, new DecompressionStream('deflate'))
+  const text = decoder.decode(bytes)
+  parseNote(text)
+  return text
+}
+
+export function publicURL(value) {
+  if (!/^(https:\/\/|mailto:|sms:|tel:)/i.test(value) || /[\s\\\u0000-\u001f]/.test(value)) return null
+  try {
+    const url = new URL(value)
+    if (url.username || url.password || /%0[ad]/i.test(value)) return null
+    return url.href
+  } catch { return null }
+}

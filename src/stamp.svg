@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 286 245" fill="none">
+<defs>
+  <pattern id="holes" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="white"/><circle cx="6" cy="6" r="3.2" fill="black"/></pattern>
+  <mask id="edge">
+    <rect x="6" y="6" width="180" height="204" fill="url(#holes)"/>
+    <rect x="10" y="10" width="172" height="196" fill="white"/>
+  </mask>
+  <filter id="grain" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency=".58" numOctaves="3" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+    <feBlend in="SourceGraphic" mode="screen"/>
+  </filter>
+  <filter id="paper-shadow" x="-25%" y="-25%" width="150%" height="155%"><feDropShadow dx="0" dy="3" stdDeviation="2.7" flood-color="#3e3320" flood-opacity=".19"/></filter>
+  <g id="glint" fill="#ffe5a0">
+    <path d="M0-10Q1-1 7 0Q1 1 0 10Q-1 1-7 0Q-1-1 0-10"/>
+  </g>
+  <g id="toast" stroke="#fff0cf" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-30 0Q-26 32 0 32Q26 32 30 0Z"/>
+    <path d="M-25 10C-6 6 6 14 25 7Q20 30 0 30Q-18 30-25 10Z" fill="#e4653e" stroke="none"/>
+    <path d="M-23 11C-8 8 7 16 24 8M-20 6q4 12 12 16" stroke-width="1.7"/>
+    <path d="M0 32V82M-1 74Q-1 81-17 85H17Q1 81 1 74Z" fill="#fff0cf"/>
+    <g fill="#fff0cf" stroke="none"><circle cx="8" cy="19" r="1.5"/><circle cx="14" cy="16" r="1"/><circle cx="4" cy="24" r="1"/><circle cx="-8" cy="15" r="1.2"/></g>
+  </g>
+</defs>
+<g transform="translate(77 14) rotate(10 96 108)" filter="url(#paper-shadow)">
+  <g mask="url(#edge)">
+    <rect width="192" height="216" fill="#f3e9ce"/>
+    <rect x="15" y="15" width="162" height="186" fill="#19344e"/>
+    <rect x="19" y="19" width="154" height="178" stroke="#edd8ab" stroke-width="1.2"/>
+    <g class="night">
+      <g stroke="#f67b47" stroke-width="2.2" stroke-linecap="round">
+        <path d="M89 66 82 54M85 70 62 57M83 75 70 74M94 62 91 29M99 64l6-20M104 68l20-23M108 72l13-5M110 78l20-1"/>
+        <path d="m76 45-4-7m-14 16-5-3m54-13 1-3m20 6 2-2m-4 26 6-2" stroke-width="1.5"/>
+      </g>
+      <use href="#toast" transform="translate(66 79) rotate(18)"/>
+      <use href="#toast" transform="translate(124 78) rotate(-18)"/>
+      <use href="#glint" transform="translate(43 46) scale(.92)"/>
+      <use href="#glint" transform="translate(151 50) scale(1.25)"/>
+      <use href="#glint" transform="translate(91 146)"/>
+      <use href="#glint" transform="translate(111 129) scale(.54)"/>
+      <use href="#glint" transform="translate(158 122) scale(.65)"/>
+      <use href="#glint" transform="translate(130 172) scale(.53)"/>
+      <path d="M82 182h28m-38 0h4m40 0h4" stroke="#efc381" stroke-width="1.4"/>
+    </g>
+    <g class="everyday">
+      <circle cx="95" cy="94" r="51" fill="#e76539"/>
+      <path d="M30 92 96 43l66 49v65H30Z" fill="#f6d394" stroke="#19344e" stroke-width="3"/>
+      <path d="M48 65H144V140H48Z" fill="#fff3d4" stroke="#19344e" stroke-width="3"/>
+      <path d="M61 78h45m-45 9h67m-67 8h53" stroke="#19344e" stroke-width="2.4"/>
+      <path d="M30 92 96 135 162 92V157H30Z" fill="#e96a43" stroke="#19344e" stroke-width="3"/>
+      <path d="M30 157 84 120q11-8 24 0l54 37Z" fill="#f39265" stroke="#19344e" stroke-width="3"/>
+      <use href="#glint" transform="translate(43 45)"/>
+      <use href="#glint" transform="translate(148 47)"/>
+      <use href="#glint" transform="translate(96 176)"/>
+    </g>
+    <g fill="#f7d58e"><circle cx="35" cy="65" r="1.2"/><circle cx="60" cy="34" r="1.5"/><circle cx="35" cy="111" r="1.6"/><circle cx="158" cy="86" r="1.3"/><circle cx="160" cy="181" r="1.3"/><circle cx="117" cy="33" r="1.1"/><circle cx="54" cy="128" r="1.2"/><circle cx="73" cy="171" r="1.3"/><circle cx="153" cy="143" r="1.2"/><circle cx="87" cy="120" r="1.3"/><circle cx="46" cy="171" r="1.2"/></g>
+    <rect x="15" y="15" width="162" height="186" fill="#222" filter="url(#grain)" opacity=".17"/>
+  </g>
+</g>
+<g transform="translate(61 172) rotate(-12)" opacity=".82" stroke="#334457" stroke-width="1.55">
+  <circle r="39"/><circle r="35.5"/><circle r="23.5" stroke-width="1"/>
+  <path d="M-36-13C-46-22-54-5-66-15M-39-5C-49-14-54 4-68-7M-39 3C-49-6-54 12-68 1M-37 11C-47 2-54 20-66 9" stroke-linecap="round"/>
+  <path id="arch" d="M-26 0A26 26 0 0 1 26 0" stroke="none"/>
+  <path id="bottom-arch" d="M-32 0A32 32 0 0 0 32 0" stroke="none"/>
+  <g fill="#334457" stroke="none" text-anchor="middle" font-family="Georgia,serif" font-weight="bold">
+    <text font-size="9" letter-spacing="1.4"><textPath href="#arch" startOffset="50%">ASKME</textPath></text>
+    <text font-size="8" letter-spacing="1.65"><textPath href="#bottom-arch" startOffset="50%">BY HAND</textPath></text>
+    <g class="night"><text font-size="11" y="-3" letter-spacing="1">DEC</text><text font-size="19" y="14">31</text></g>
+    <path class="everyday" d="M0-18Q1-1 16 0Q1 1 0 18Q-1 1-16 0Q-1-1 0-18"/>
+    <circle cx="29" r="2"/><circle cx="-29" r="2"/>
+  </g>
+</g>
+</svg>
