@@ -108,14 +108,34 @@ function seeNote() {
   inside.append(row)
 }
 get('read').onclick = seeNote
+function accountLinks(inside, gemOnly = false) {
+  const row = element('div', '', 'tools')
+  const destinations = [['Open Gemini', 'https://gemini.google.com/']]
+  if (!gemOnly) destinations.unshift(['Open ChatGPT', 'https://chatgpt.com/'])
+  for (const [label, url] of destinations) {
+    const a = element('a', label)
+    a.href = url
+    a.target = '_blank'
+    a.rel = 'noopener noreferrer'
+    row.append(a)
+  }
+  inside.append(row)
+}
 function askElsewhere() {
   const prompt = askme(text, question.value.trim() || history.at(-1))
-  copyPanel('Use your own AI', 'Copy the public note and your question into the assistant you trust. Check the text first. Nothing is sent automatically.', prompt, 'Copy for my AI')
+  const inside = copyPanel('Use your own AI', 'Review the note and your question, then copy and paste them into a fresh chat with no private files, memory or connected apps. The links below send no text.', prompt, 'Copy for my AI')
+  accountLinks(inside)
+}
+function gemPanel() {
+  const inside = copyPanel('Make a Gemini Gem', 'Review every word below. In Gemini, create a new Gem and paste this into Instructions. Leave private data, attachments and connected tools out.', gemInstructions(text), 'Copy instructions')
+  inside.append(element('p', 'If available, share as “Anyone with the link” with Viewer access. Viewers can read the instructions and any uploaded files. Check the link while signed out before distributing it.', 'warning'))
+  accountLinks(inside, true)
+  inside.append(button('Back to sharing', share, 'quiet'))
 }
 get('take').onclick = askElsewhere
-get('interview').onclick = () => copyPanel('An interview in your AI',
+get('interview').onclick = () => accountLinks(copyPanel('An interview in your AI',
   'Paste this into your usual assistant. Talk through the questions, review the draft, then paste the finished note here using “Paste a note”.',
-  data.interview, 'Copy interview')
+  data.interview, 'Copy interview'))
 
 function reset() {
   revision++
@@ -186,7 +206,7 @@ async function selectPassage(q) {
     ] })
     const passages = note.sections.map((s,i) => [i + 1, s.question, s.answer])
     const answer = (await session.prompt(JSON.stringify({intro:note.intro, passages, previous:history.slice(-2), question:q}), {signal})).trim()
-    if (/^\d+$/.test(answer)) return note.sections[Number(answer)-1] || null
+    return passageAt(note, answer)
   } catch { /* The text search still works. */ }
   finally { session?.destroy() }
   return null
@@ -331,8 +351,9 @@ function shareBase() {
 }
 async function share() {
   const id = revision
+  const returning = dialog.open
   const url = shareBase() + await pack(text)
-  if (revision !== id) return
+  if (revision !== id || (returning && !dialog.open)) return
   const msg = 'Anyone with the link can read and forward the whole note. It contains a snapshot. Share a new link if the details change.'
   const inside = url.length <= 7500 ? copyPanel('Share your page', msg, url, 'Copy link') : panel('Save your page')
   if (url.length > 2000) inside.append(element('p', url.length > 7500 ?
@@ -342,6 +363,7 @@ async function share() {
   row.append(downloadable('Save standalone page', 'askme.html', standalone(), 'text/html'),
     downloadable('Download ASKME.md', 'ASKME.md', text))
   inside.append(row)
+  inside.append(button('Make a Gemini Gem', gemPanel, 'quiet'))
 }
 const previewBar = element('div', '', 'row')
 previewBar.id = 'preview'

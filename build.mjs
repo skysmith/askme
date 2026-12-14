@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { createHash } from 'node:crypto'
 import { parseNote } from './src/note.mjs'
 const read = name => readFile(new URL(name, import.meta.url), 'utf8')
 const template = await read('src/page.html')
@@ -18,10 +19,13 @@ async function build(dir, note, sample) {
     NOTE: note.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),
     DATA: JSON.stringify({ interview, sample }).replaceAll('<', '\\u003c')
   }
-  const html = template.replace(/<!-- ([A-Z]+) -->/g, (_, key) => {
+  const page = template.replace(/<!-- ([A-Z]+) -->/g, (_, key) => {
     if (!(key in files)) throw Error('Missing ' + key)
     return key === 'NOTE' ? files[key] : files[key].trim()
   })
+  const script = page.match(/<script type="module">([\s\S]+?)<\/script>/)[1]
+  const digest = createHash('sha256').update(script.replace(/\r\n?/g, '\n')).digest('base64')
+  const html = page.replace('SCRIPT_HASH', 'sha256-' + digest)
   await mkdir(dir, { recursive: true })
   await writeFile(dir + '/index.html', html)
   await writeFile(dir + '/ASKME.md', note)

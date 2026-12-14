@@ -4,11 +4,11 @@ I want to get the people I love in one room before the year ends. Ask me anythin
 
 ## Can I come empty-handed?
 
-Yes. Please come. If you forgot to buy something, can’t bring anything or show up without food, you’re just as welcome. I asked everyone to bring something so we could share. If money is tight or work ran long, skip the store. I’d much rather have you on my couch than one more bag of chips.
+Yes. Please come. If you forgot to buy something, can’t bring anything or show up without food, you’re just as welcome. I asked everyone to bring something so we could share. If money is tight or you just finished a long shift with no time to shop, skip the store. I’d much rather have you on my couch than one more bag of chips.
 
 ## What time should I get there?
 
-Doors open at 8 pm on December 31. Arrive when you can. We’ll have soup around 9 and count down at midnight. If you’re getting off work late, I’ll save you a bowl. Leaving early is fine too.
+Doors open at 8 pm on December 31. Arrive when you can. We’ll have soup around 9 and count down at midnight. If you’re running late, I’ll save you a bowl. Leaving early is fine too.
 
 ## Can I bring a friend?
 
