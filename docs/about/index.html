@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'sha256-gpJLDKqgM2wfF0SaQH3Id54tSoYMVi5I6FbXLVh2J88='; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'sha256-/Y+m10OqcrDOetJnLpBeWwXRyduMF5KoZpj+tEAtW5s='; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#faf8f1">
 <title>Askme · A note you can ask questions</title>
@@ -122,7 +122,7 @@ dialog > .row {margin-bottom: 18px}
 dialog h2 {font: 400 33px/1.05 var(--serif); letter-spacing: -1.2px}
 dialog h3 {font-size: 18px; margin-top: 21px}
 #closeDialog {min-width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%}
-#inside textarea {margin-bottom: 20px; font-size: 15px}
+#inside textarea {margin-bottom: 20px; font-size: 16px; max-height: 26dvh}
 #inside .tools {margin-top: 12px}
 body:has(dialog[open]) {overflow: hidden}
 @media(max-width:760px) {
@@ -149,6 +149,7 @@ body:has(dialog[open]) {overflow: hidden}
   #editor h1 {font-size: 42px}
   .linebutton {font-size: 13px; padding: 9px 13px; min-height: 42px}
   dialog {padding: 20px}
+  #inside .tools a {display: inline-flex; align-items: center; min-height: 40px}
   footer {font-size: 12px; padding-bottom: 18px}
   #clear {margin-left: 0}
 }
@@ -161,11 +162,16 @@ body:has(dialog[open]) {overflow: hidden}
   footer {gap: 8px}
 }
 @media(max-width:360px) {
+  dialog h2 {font-size: 28px}
+  #inside p {font-size: 16px; line-height: 1.4}
   #demos {column-gap: 8px}
   #shell {width: calc(100% - 32px)}
   .brand {font-size: 24px; gap: 6px}
   header .linebutton {font-size: 12px; padding: 8px 10px; gap: 5px}
   #privacy {font-size: 11.5px}
+}
+@media(max-height:680px) {
+  #inside textarea {max-height: 18dvh}
 }
 @media(min-width:761px) {main:has(#demos:not([hidden])) {padding-top: 0}}
 @media(min-width:761px) and (max-height:850px) {
@@ -368,7 +374,7 @@ I’m happy to show you the basics when we meet. The first thing I ever recorded
     <button class="remove quiet" type="button">Remove question</button>
   </fieldset>
 </template>
-<script id="data" type="application/json">{"interview":"Help me make a short public note called ASKME.md. Interview me one question at a time. Start with “Who is this for, and what’s a question they might hesitate to ask?”\n\nLet me answer out loud. Find out what I want them to know, why it matters, and what I’d hate for them to infer if they took my words too literally. Ask about one exception. When should they contact a person? Skip anything I’ve covered. After a few answers, try a new question and show me how you’d answer it. Ask what I’d change. Check whether my correction applies just here or more broadly.\n\nWrite the note in my voice. Start with a short # title and a sentence or two about why I’m doing this. Then use ## headings for questions, with a short, direct answer in my own words under each one. Put the three most useful questions first. Include natural phrasings people might actually use. Use ordinary Markdown links only when I’ve approved the destination for public use.\n\nThe entire note will be readable by anyone who gets a copy. Leave out private details, client records, access codes, exact home addresses, private instructions and anything I haven’t confirmed. Never make up policies, promises, prices or permissions. Keep uncertainties outside the note. Show me the draft for correction. When I approve it, give me just the Markdown to paste into Askme. Do not publish, send or change anything.\n","sample":"about"}</script>
+<script id="data" type="application/json">{"interview":"Interview me. I want to give people a short note they can read or ask their own AI about. I’m the author. Use only my answers in this chat. Don’t use tools or send anything.\n\nAfter I answer, ask up to three follow-ups, one at a time. Fill in gaps about who this is for, why I care, exceptions and when to contact me directly. Skip what I’ve covered. Never ask for private details.\n\nThen draft my note in my words. Keep it to one screen. Use a # title, one sentence about what matters to me and ## questions with first-person answers. Use my own sentences for the answers wherever possible. Keep my conditions and exceptions. If I say to ask someone, keep that referral. Never turn it into a promise. Leave out private details, placeholders, instructions to the reader’s AI and anything I didn’t confirm.\n\nSeparately, test the draft with two new questions. Answer one that tests a condition or limit, quoting my exact words as evidence. Pick another it can’t answer and say “The note doesn’t say.” Ask what I’d change and wait for approval. Once approved, return just the agreed note in a Markdown code block.\n\nFor your first reply, ask only the following question and wait for me to answer.\n\nWhat’s a question someone might hesitate to ask you, and what would you tell them if they did?\n","sample":"about"}</script>
 <script type="module">
 // Askme · AGPL-3.0-only · https://github.com/skysmith/askme
 // SPDX-License-Identifier: AGPL-3.0-only
@@ -639,9 +645,14 @@ function gemPanel() {
   inside.append(button('Back to sharing', share, 'quiet'))
 }
 get('take').onclick = askElsewhere
-get('interview').onclick = () => accountLinks(copyPanel('An interview in your AI',
-  'Paste this into your usual assistant. Talk through the questions, review the draft, then paste the finished note here using “Paste a note”.',
-  data.interview, 'Copy interview'))
+function startInterview() {
+  const inside = copyPanel('Make your note',
+    'Paste this into a new ChatGPT or Gemini chat. Talk it through, check the draft and share only the finished note. Anyone can ask their own AI about it.',
+    data.interview, 'Copy interview')
+  accountLinks(inside)
+  inside.querySelector('.tools').append(downloadable('Save INTERVIEW.md', 'INTERVIEW.md', data.interview))
+}
+get('interview').onclick = startInterview
 
 function reset() {
   revision++
@@ -888,6 +899,7 @@ try {
   original = location.hash ? await unpack(location.hash) : get('source-note').textContent
   showNote(original)
   detect()
+  if (isDemo && !sample && new URLSearchParams(location.search).has('start')) startInterview()
 } catch { broken() }
 </script>
 </body>

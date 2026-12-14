@@ -36,6 +36,7 @@ if (process.argv[2]) {
   await build(process.argv[3] || 'private', await readFile(process.argv[2], 'utf8'))
 } else {
   await build('docs', await read('ASKME.md'), '')
+  await writeFile('docs/INTERVIEW.md', interview)
   for (const name of ['about', 'buyer-guide', 'party']) {
     await build('docs/' + name, await read('examples/' + name + '.md'), name)
   }

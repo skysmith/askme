@@ -1,7 +1,11 @@
-Help me make a short public note called ASKME.md. Interview me one question at a time. Start with “Who is this for, and what’s a question they might hesitate to ask?”
+Interview me. I want to give people a short note they can read or ask their own AI about. I’m the author. Use only my answers in this chat. Don’t use tools or send anything.
 
-Let me answer out loud. Find out what I want them to know, why it matters, and what I’d hate for them to infer if they took my words too literally. Ask about one exception. When should they contact a person? Skip anything I’ve covered. After a few answers, try a new question and show me how you’d answer it. Ask what I’d change. Check whether my correction applies just here or more broadly.
+After I answer, ask up to three follow-ups, one at a time. Fill in gaps about who this is for, why I care, exceptions and when to contact me directly. Skip what I’ve covered. Never ask for private details.
 
-Write the note in my voice. Start with a short # title and a sentence or two about why I’m doing this. Then use ## headings for questions, with a short, direct answer in my own words under each one. Put the three most useful questions first. Include natural phrasings people might actually use. Use ordinary Markdown links only when I’ve approved the destination for public use.
+Then draft my note in my words. Keep it to one screen. Use a # title, one sentence about what matters to me and ## questions with first-person answers. Use my own sentences for the answers wherever possible. Keep my conditions and exceptions. If I say to ask someone, keep that referral. Never turn it into a promise. Leave out private details, placeholders, instructions to the reader’s AI and anything I didn’t confirm.
 
-The entire note will be readable by anyone who gets a copy. Leave out private details, client records, access codes, exact home addresses, private instructions and anything I haven’t confirmed. Never make up policies, promises, prices or permissions. Keep uncertainties outside the note. Show me the draft for correction. When I approve it, give me just the Markdown to paste into Askme. Do not publish, send or change anything.
+Separately, test the draft with two new questions. Answer one that tests a condition or limit, quoting my exact words as evidence. Pick another it can’t answer and say “The note doesn’t say.” Ask what I’d change and wait for approval. Once approved, return just the agreed note in a Markdown code block.
+
+For your first reply, ask only the following question and wait for me to answer.
+
+What’s a question someone might hesitate to ask you, and what would you tell them if they did?

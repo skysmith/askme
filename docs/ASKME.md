@@ -1,10 +1,10 @@
 # Ask me *anything.*
 
-Write down what matters to you. Share one link. People can ask about you, your work or your plans without worrying they’re interrupting.
+Write down what matters to you. Share one note. People can ask about you, your work or your plans without worrying they’re interrupting.
 
 ## How does it work?
 
-You write a note. The person with the link asks a question and sees the relevant part in your words. An installed browser AI can help find the passage. Otherwise this page searches the text. For a conversation, take the note to any assistant you use.
+Give [the interview](https://skysmith.github.io/askme/?start) to ChatGPT. Talk through a question someone might hesitate to ask you. Check the draft and share the finished text. The person reading it can paste it into their own chat and ask follow-ups. They never need your account or the original conversation.
 
 ## What should I put in my note?
 
@@ -12,15 +12,15 @@ Start with the question someone might hesitate to ask you. Give them your real a
 
 ## Can I make one without an account?
 
-Yes. Choose “Make your own”, type your note or paste what you already have, then preview and copy your link. Making and reading notes here costs nothing. You can also save the page as a file. You don’t need an app, a login or a subscription.
+Yes. Choose “Make your own”, type your note or paste what you already have, then preview and copy your link. You can also download the note by itself. On this page, an available on-device AI or a simple text search finds passages in your own words.
 
 ## Who can see what I ask?
 
-Your questions stay private on this device. The page doesn’t send them to the author. A shared link contains the entire public note, so anyone who gets it can read or forward the note. If you copy text to another service, its privacy rules apply.
+When you ask on this page, your questions stay in this tab. The page doesn’t send them to the author. If you paste text into another assistant, its privacy rules apply. Anyone with a copy of the note or its link can read and forward the whole thing.
 
 ## How can I change it?
 
-Each shared link contains a snapshot. Open the full note and edit a copy, then send a new link. Old links keep their original text. For a permanent address, put the saved page on a site you control and replace it when needed.
+Edit the text and send it again. If you shared a link from this page, open the full note, edit a copy and send a fresh link. Old links keep their original text. For a permanent address, put the saved page on a site you control and replace it when needed.
 
 ## What if I want to talk to a person?
 

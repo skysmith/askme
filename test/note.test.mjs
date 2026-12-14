@@ -60,6 +60,7 @@ test('published copy matches the source and contains no external scripts', () =>
   assert.equal(read('ASKME.md'),read('docs/ASKME.md'))
   assert.ok(html.includes(read('ASKME.md')))
   assert.equal(data.interview,read('INTERVIEW.md'))
+  assert.equal(read('docs/INTERVIEW.md'),read('INTERVIEW.md'))
   for (const name of ['about','buyer-guide','party']) {
     const note = read('examples/'+name+'.md')
     assert.equal(note,read('docs/'+name+'/ASKME.md'))

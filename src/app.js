@@ -133,9 +133,14 @@ function gemPanel() {
   inside.append(button('Back to sharing', share, 'quiet'))
 }
 get('take').onclick = askElsewhere
-get('interview').onclick = () => accountLinks(copyPanel('An interview in your AI',
-  'Paste this into your usual assistant. Talk through the questions, review the draft, then paste the finished note here using “Paste a note”.',
-  data.interview, 'Copy interview'))
+function startInterview() {
+  const inside = copyPanel('Make your note',
+    'Paste this into a new ChatGPT or Gemini chat. Talk it through, check the draft and share only the finished note. Anyone can ask their own AI about it.',
+    data.interview, 'Copy interview')
+  accountLinks(inside)
+  inside.querySelector('.tools').append(downloadable('Save INTERVIEW.md', 'INTERVIEW.md', data.interview))
+}
+get('interview').onclick = startInterview
 
 function reset() {
   revision++
@@ -382,4 +387,5 @@ try {
   original = location.hash ? await unpack(location.hash) : get('source-note').textContent
   showNote(original)
   detect()
+  if (isDemo && !sample && new URLSearchParams(location.search).has('start')) startInterview()
 } catch { broken() }
