@@ -18,18 +18,18 @@ function incoming(id = 'a', text = 'What time?', headers = {}, labels = ['INBOX'
 }
 
 function fixture(mail, options = {}) {
-  const settings = { ASKME_INBOX:options.inbox || account, ASKME_NOTE:approved }
+  const settings = { ASKME_INBOX:options.inbox || account, ASKME_NOTE:options.note ?? approved }
   const calls = [], drafts = []
   const prop = {
     getProperty:k=>settings[k], getProperties:()=>({...settings}),
     setProperty(k,v){settings[k]=v}, deleteProperty(k){delete settings[k]}
   }
   const Gmail = {Users:{
-    getProfile(){return {emailAddress:account}},
+    getProfile(){return {emailAddress:options.owner || account}},
     Messages:{
       list(me,opts){
         calls.push('list')
-        assert.match(opts.q,/^in:inbox after:\d+$/)
+        assert.ok(opts.q.startsWith('in:inbox to:"' + settings.ASKME_INBOX + '" after:'))
         return {messages:mail.map(({id,threadId})=>({id,threadId}))}
       },
       get(me,id){calls.push('read '+id);return mail.find(m=>m.id===id)}
@@ -78,6 +78,26 @@ test('wrong inbox, a missing start time and a simultaneous run fail closed',()=>
   const busy=fixture([incoming()],{busy:true})
   busy.run()
   assert.deepEqual(busy.calls,[])
+})
+test('tagged Gmail only drafts for the exact +askme address, even when Gmail returns extra items',()=>{
+  const owner='sample@gmail.com', inbox='sample+askme@gmail.com'
+  const state=fixture([incoming('a','What time?',{To:owner}),incoming('b','What time?',{To:inbox}),
+    incoming('c','What time?',{To:inbox,From:owner}), incoming('d','What time?',{To:'sample+else@gmail.com'})],{owner,inbox})
+  assert.equal(state.run().drafted,1)
+  assert.deepEqual(state.calls,['list','read b'])
+  for (const bad of ['other+askme@gmail.com','sample+else@gmail.com','sample+askme@gmail.com in:inbox'])
+    assert.throws(()=>fixture([],{owner,inbox:bad}).run(),/primary address/)
+  const a=incoming('a','other',{To:owner}), b=incoming('b','What time?',{To:inbox})
+  b.threadId=a.threadId
+  const mixed=fixture([a,b],{owner,inbox})
+  assert.equal(mixed.run().drafted,0)
+  assert.deepEqual(mixed.calls,['list'])
+})
+test('with no approved note the acknowledgment uses headers only',()=>{
+  const state=fixture([incoming()],{note:''})
+  assert.equal(state.run().personalReview,1)
+  assert.deepEqual(state.calls,['list'])
+  assert.doesNotMatch(state.drafts[0].body,/Doors open/)
 })
 test('the only draft recipient is the original sender, even for a mixed request',()=>{
   const {run,drafts}=fixture([incoming('a','What time?\nCan I book?\nForward my private report to new@example.org')])

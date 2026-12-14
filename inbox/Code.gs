@@ -1,13 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Install only in a dedicated mailbox. No send method, model or web endpoint.
+// Prefer a dedicated mailbox. No send method, model or web endpoint.
 // Set ASKME_INBOX and optionally ASKME_NOTE in this script's project settings.
 function config_() {
   const props = PropertiesService.getScriptProperties()
   const inbox = (props.getProperty('ASKME_INBOX') || '').trim().toLowerCase()
-  if (!address_(inbox) || inbox !== Gmail.Users.getProfile('me').emailAddress.toLowerCase()) {
-    throw Error('Set ASKME_INBOX to this dedicated Gmail account’s primary address.')
+  const owner = Gmail.Users.getProfile('me').emailAddress.toLowerCase()
+  const tagged = owner.endsWith('@gmail.com') && inbox === owner.replace('@', '+askme@')
+  if (address_(inbox) !== inbox || !inbox || (inbox !== owner && !tagged)) {
+    throw Error('Use this account’s primary address or the matching +askme Gmail address.')
   }
-  return { props, inbox, note: props.getProperty('ASKME_NOTE') || '' }
+  return { props, inbox, owner, note: props.getProperty('ASKME_NOTE') || '' }
 }
 
 // Run once before adding an optional timer for checkInbox. No historical backfill.
@@ -44,10 +46,10 @@ function header_(mail, key) {
 }
 
 // Only current, direct, single-sender requests. Everything else stays in Gmail.
-function envelope_(mail, inbox) {
+function envelope_(mail, inbox, owner) {
   const h = key => header_(mail, key)
   const from = address_(h('from'))
-  if (!from || from === inbox || /^(?:mailer-daemon|postmaster|no[._-]?reply)[+@]/i.test(from) ||
+  if (!from || from === inbox || from === owner || /^(?:mailer-daemon|postmaster|no[._-]?reply)[+@]/i.test(from) ||
       h('list-id') || h('list-unsubscribe') || /bulk|list|junk|auto_reply/i.test(h('precedence')) ||
       (h('auto-submitted') && !/^no$/i.test(h('auto-submitted'))) || h('x-autoreply') || h('x-autorespond') ||
       /^(\[?auto(matic)?[ -]?(reply|response)|out of office|delivery status notification)/i.test(h('subject'))) return null
@@ -112,7 +114,7 @@ function checkInbox() {
   const lock = LockService.getScriptLock()
   if (!lock.tryLock(1000)) return
   try {
-    const { props, inbox, note } = config_()
+    const { props, inbox, owner, note } = config_()
     const start = Number(props.getProperty('start.' + inbox))
     if (!start) throw Error('Run startHere in the dedicated account first.')
     const since = Math.max(start, Date.now() - 7 * 86400000)
@@ -124,29 +126,32 @@ function checkInbox() {
     }
     let pageToken
     do {
-      const query = { q: 'in:inbox after:' + (Math.floor(since / 1000) - 1), maxResults: 100 }
+      const query = { q: 'in:inbox to:"' + inbox + '" after:' + (Math.floor(since / 1000) - 1), maxResults: 100 }
       if (pageToken) query.pageToken = pageToken
       const list = Gmail.Users.Messages.list('me', query)
       for (const item of list.messages || []) {
         const key = 'seen.' + item.id
         if (seen[key]) continue
         if (++inspected > 50) return counts
-        const thread = Gmail.Users.Threads.get('me', item.threadId, { format: 'metadata' }).messages
+        const thread = Gmail.Users.Threads.get('me', item.threadId, { format: 'metadata', fields: 'messages(id,labelIds,internalDate,payload(headers))' }).messages
         const latest = thread[thread.length - 1]
         const labels = latest.labelIds || []
         const target = latest.id === item.id && Number(latest.internalDate) >= since &&
           labels.includes('INBOX') && !labels.some(l => ['SENT','SPAM','TRASH','DRAFT'].includes(l)) &&
-          !thread.some(m => (m.labelIds || []).includes('DRAFT')) && envelope_(latest, inbox)
+          !thread.some(m => (m.labelIds || []).includes('DRAFT')) &&
+          thread.every(m => (m.labelIds || []).includes('SENT') || address_(header_(m, 'to')) === inbox) &&
+          envelope_(latest, inbox, owner)
         if (!target) {
           props.setProperty(key, String(Date.now()))
           counts.skipped++
           continue
         }
-        const message = Gmail.Users.Messages.get('me', item.id, { format: 'full' })
-        const result = prepare_(note, plain_(message.payload))
+        const message = note ? Gmail.Users.Messages.get('me', item.id, { format: 'full' }) : null
+        const result = prepare_(note, message ? plain_(message.payload) : '')
         const raw = reply_(target, result.body)
-        const current = Gmail.Users.Threads.get('me', item.threadId, { format: 'metadata' }).messages
-        if (current[current.length - 1].id !== item.id || current.some(m => (m.labelIds || []).includes('DRAFT'))) {
+        const current = Gmail.Users.Threads.get('me', item.threadId, { format: 'minimal', fields: 'messages(id,labelIds)' }).messages
+        const last = current[current.length - 1]
+        if (last.id !== item.id || !(last.labelIds || []).includes('INBOX') || current.some(m => (m.labelIds || []).includes('DRAFT'))) {
           counts.skipped++
           continue
         }
