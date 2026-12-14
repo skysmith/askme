@@ -16,7 +16,7 @@ Yes. Choose “Make your own”, type your note or paste what you already have, 
 
 ## Who can see what I ask?
 
-When you ask on this page, your questions stay in this tab. The page doesn’t send them to the author. If you paste text into another assistant, its privacy rules apply. Anyone with a copy of the note or its link can read and forward the whole thing.
+Asking here keeps your questions in this tab. If you choose “Pass this along”, you can edit a single question and review who would receive it. Your email app handles sending. When you copy information to another service its privacy rules apply. Anyone with the note or its link can read and forward the whole thing.
 
 ## How can I change it?
 
@@ -24,4 +24,6 @@ Edit the text and send it again. If you shared a link from this page, open the f
 
 ## What if I want to talk to a person?
 
-Ask the person who shared the note. Authors can include public links for email, texting, scheduling or further reading. Askme never sends a message, makes a booking or opens a file on your behalf.
+Choose “Pass this along” on the question you want to share. If the author listed an inbox, check the address and open a draft in your email app. Otherwise you can copy the message and reach out directly. The examples here use fictional inboxes. Askme itself never sends mail.
+
+[Pass this along](mailto:ask@example.org)

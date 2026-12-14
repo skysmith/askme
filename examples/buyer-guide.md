@@ -17,3 +17,5 @@ If a contract deadline might be close, please call your agent now. You deserve a
 ## Can we talk?
 
 Here’s a [sample booking link](https://example.org/meeting). This fictional example doesn’t book appointments.
+
+[Pass this along](mailto:mira@example.org)

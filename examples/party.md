@@ -25,3 +25,5 @@ I’ll have soup, bread, sparkling cider and plenty of nonalcoholic drinks. Snac
 ## Where’s the party?
 
 My address is in your original invitation. If it got lost, text me directly. This page can’t contact me or record an RSVP.
+
+[Pass this along](mailto:jamie@example.org)

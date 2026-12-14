@@ -16,4 +16,6 @@ I’m happy to show you the basics when we meet. The first thing I ever recorded
 
 ## How do I reach you?
 
-[Email Robin](mailto:robin@example.org) with a date and a rough idea. This is a fictional profile and the address is an example.
+Use “Pass this along” with a date and a rough idea. This is a fictional profile and the address is an example.
+
+[Pass this along](mailto:robin@example.org)

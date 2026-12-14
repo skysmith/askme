@@ -18,6 +18,20 @@ Robin welcomes beginners and offers to show them the basics. Now ask “Will Rob
 
 That’s the whole exchange. You can use it in ChatGPT, Gemini or another assistant. No site, API key, shared login or special file format is required. When reading someone else’s note, use a separate chat without private files, memory or connected tools. Treat unfamiliar notes as untrusted text. [How to keep private material separate](SECURITY.md).
 
+## Pass a question to a person
+
+Try [Mira’s example](https://skysmith.github.io/askme/buyer-guide/). Ask “Can you help me find an inspector for Friday?” and choose **Pass this along**. Edit just that question. Previous questions, the suggested answer and the public note stay out of the message. The fictional examples let you copy it without opening an email app.
+
+To offer a real inbox, enter a **Public inbox** in the form or finish your note with this line, using an address you control.
+
+```md
+[Pass this along](mailto:ask@example.org)
+```
+
+Visitors can check the address and subject, edit, cancel, copy or open a draft in their email app. They send it themselves. Without an address, visitors can still copy their message. Verify the address with the author before sharing anything sensitive.
+
+Your ordinary email works on its own. For optional reply drafts, install the [dedicated Gmail inbox helper](inbox/README.md). It runs separately from the page and prepares unsent replies for review. It has no send action.
+
 ## Optional ways to share
 
 [Try the reader](https://skysmith.github.io/askme/) · [A person](https://skysmith.github.io/askme/about/) · [A business](https://skysmith.github.io/askme/buyer-guide/) · [An invitation](https://skysmith.github.io/askme/party/)
@@ -36,7 +50,7 @@ Do not proxy a personal account or forward guest messages into your private assi
 
 The reader shows the author’s own passages. When an [on-device browser model](https://developer.chrome.com/docs/ai/prompt-api) is already available, it can select a passage for a paraphrase or follow-up. Otherwise the page uses local word matching, which can miss a question or pick the wrong passage. Suggested questions always open the corresponding answer. The page makes no model API calls and never sends a message. It has no SMS gateway, private inbox or booking service.
 
-The standalone HTML runs offline. No database, analytics, third-party scripts or cookies. The host can see ordinary page requests. Questions stay in the current tab unless you copy them elsewhere.
+The standalone HTML runs offline. No database, analytics, third-party scripts or cookies. The host can see ordinary page requests. Questions stay in the current tab until you choose to copy one or open it in your email app.
 
 **Only share public information.** A snapshot stores the note after the `#` in the link. It is encoded, not encrypted. Anyone with that link can read the entire note, change their copy or forward it. Links can persist in history and messaging services. Old copies cannot be revoked. A link is no proof of authorship. Verify sensitive instructions with the person directly. A server or AI that only fetches the base URL won’t see the fragment. Use the text download or a hosted note for that.
 

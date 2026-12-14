@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'sha256-/Y+m10OqcrDOetJnLpBeWwXRyduMF5KoZpj+tEAtW5s='; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'sha256-sz00sNYkEgk1cq9XLd2fSgcmZbq6NaIwOzJdnyM4yNo='; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#faf8f1">
 <title>Askme · A note you can ask questions</title>
@@ -37,6 +37,7 @@ button, .brand, footer a, #privacy {display: inline-flex; align-items: center; j
 button, a {transition: color .15s, background .15s, border-color .15s}
 button:hover, a:hover {color: var(--red)}
 button:disabled {cursor: wait; opacity: .65}
+dialog button:disabled {cursor: default; opacity: .5}
 a {color: inherit; text-underline-offset: 4px}
 .icon {width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none}
 :focus-visible {outline: 3px solid #9a702f; outline-offset: 4px}
@@ -96,6 +97,7 @@ footer .icon {width: 14px}
 .turn p, #inside p {white-space: pre-line; font-size: 17px; line-height: 1.58; margin: 8px 0 16px; max-width: 66ch}
 .turn p {font-size: 18px}
 .turn .quiet, .quiet {color: var(--faint)}
+.turn .tools {margin-top: 12px; gap: 10px 18px}
 .turn details {font-size: 14px; color: #454f59}
 summary {cursor: pointer}
 .turn details p {font-size: 16px}
@@ -104,6 +106,12 @@ summary {cursor: pointer}
 #editor > p {max-width: 100%}
 #editor .tools {margin: 13px 0 22px; justify-content: space-between}
 #editor .tools button {text-decoration: underline; text-underline-offset: 4px}
+.optional, #inboxHelp {font-size: 14px; color: var(--faint); font-weight: 400}
+.optional {margin-left: 5px}
+#inboxHelp {margin-top: -10px}
+.envelope {border-block: 1px solid var(--line); padding: 13px 0; display: grid; grid-template-columns: auto minmax(0,1fr); gap: 6px 18px; font-size: 15px}
+.envelope > :nth-child(odd) {color: var(--faint)}
+.envelope strong {user-select: all}
 input, textarea, #inside textarea {display: block; width: 100%; border-radius: 10px; color: var(--ink); padding: 11px 14px; background: #fffefa; border: 1px solid #cbcabc; margin-top: 6px; font-size: 16px; font-weight: 400; resize: vertical}
 fieldset {min-width: 0; border: none; padding: 0; margin: 0}
 label {display: block; font-weight: 550; font-size: 15px; margin: 18px 0}
@@ -124,6 +132,7 @@ dialog h3 {font-size: 18px; margin-top: 21px}
 #closeDialog {min-width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%}
 #inside textarea {margin-bottom: 20px; font-size: 16px; max-height: 26dvh}
 #inside .tools {margin-top: 12px}
+#inside .warning:empty {display: none}
 body:has(dialog[open]) {overflow: hidden}
 @media(max-width:760px) {
   #shell {width: calc(100% - 44px)}
@@ -172,6 +181,12 @@ body:has(dialog[open]) {overflow: hidden}
 }
 @media(max-height:680px) {
   #inside textarea {max-height: 18dvh}
+  dialog:has(.envelope) {padding: 15px}
+  dialog:has(.envelope) > .row {margin-bottom: 6px}
+  #inside:has(.envelope) p {margin: 8px 0; line-height: 1.35}
+  #inside:has(.envelope) label {margin: 10px 0}
+  #inside:has(.envelope) textarea {margin-bottom: 8px; max-height: 16dvh}
+  .envelope {padding: 6px 0; font-size: 14px; gap: 2px 12px}
 }
 @media(min-width:761px) {main:has(#demos:not([hidden])) {padding-top: 0}}
 @media(min-width:761px) and (max-height:850px) {
@@ -222,7 +237,7 @@ Yes. Choose “Make your own”, type your note or paste what you already have, 
 
 ## Who can see what I ask?
 
-When you ask on this page, your questions stay in this tab. The page doesn’t send them to the author. If you paste text into another assistant, its privacy rules apply. Anyone with a copy of the note or its link can read and forward the whole thing.
+Asking here keeps your questions in this tab. If you choose “Pass this along”, you can edit a single question and review who would receive it. Your email app handles sending. When you copy information to another service its privacy rules apply. Anyone with the note or its link can read and forward the whole thing.
 
 ## How can I change it?
 
@@ -230,7 +245,9 @@ Edit the text and send it again. If you shared a link from this page, open the f
 
 ## What if I want to talk to a person?
 
-Ask the person who shared the note. Authors can include public links for email, texting, scheduling or further reading. Askme never sends a message, makes a booking or opens a file on your behalf.
+Choose “Pass this along” on the question you want to share. If the author listed an inbox, check the address and open a draft in your email app. Otherwise you can copy the message and reach out directly. The examples here use fictional inboxes. Askme itself never sends mail.
+
+[Pass this along](mailto:ask@example.org)
 </pre>
   <noscript>Enable JavaScript to ask questions or open a note embedded in a shared link.</noscript>
   <section id="broken" hidden>
@@ -336,6 +353,7 @@ Ask the person who shared the note. Authors can include public links for email, 
       <div id="choices"></div>
     </div>
     <div class="tools">
+      <button id="pass" hidden><svg class="icon"><use href="#open"/></svg>Pass this along</button>
       <button id="read"><svg class="icon"><use href="#book"/></svg>Read the full note</button>
       <button id="take"><svg class="icon"><use href="#copy"/></svg>Use your own AI</button>
       <button id="clear" hidden>Start over</button>
@@ -355,12 +373,14 @@ Ask the person who shared the note. Authors can include public links for email, 
         <label>What do you want people to understand?<textarea id="intro" rows="3" placeholder="What matters to you, and why?" maxlength="1400"></textarea></label>
         <div id="pairs"></div>
         <button type="button" class="linebutton" id="add"><svg class="icon"><use href="#plus"/></svg>Add another question</button>
+        <label>Public inbox <span class="optional">Optional</span><input id="inbox" type="email" autocomplete="off" dir="ltr" maxlength="254" placeholder="ask@example.org" aria-describedby="inboxHelp"></label>
+        <p id="inboxHelp">For “Pass this along”. Anyone with your note can see this address. Use a separate inbox you control.</p>
       </fieldset>
       <fieldset id="plain" hidden disabled>
         <label>Plain text or Markdown<textarea id="raw" rows="11" required spellcheck="false" placeholder="Paste a few sentences. Use a # title and ## questions if you want suggested questions."></textarea></label>
         <label class="filelink">Open a Markdown file<input type="file" id="file" accept=".md,.txt,text/plain,text/markdown"></label>
       </fieldset>
-      <p class="warning">Anyone with your link can read, change a copy of, or forward the entire note. Leave out private details, addresses and access codes. Drafts stay in this tab until you leave.</p>
+      <p class="warning">Anyone with your link can read, change a copy of, or forward the entire note. Leave out private details, home addresses and access codes. Drafts stay in this tab until you leave.</p>
       <div id="error" role="alert"></div>
       <button class="action">Preview your page <svg class="icon"><use href="#arrow"/></svg></button>
     </form>
@@ -382,7 +402,7 @@ Ask the person who shared the note. Authors can include public links for email, 
     <button class="remove quiet" type="button">Remove question</button>
   </fieldset>
 </template>
-<script id="data" type="application/json">{"interview":"Interview me. I want to give people a short note they can read or ask their own AI about. I’m the author. Use only my answers in this chat. Don’t use tools or send anything.\n\nAfter I answer, ask up to three follow-ups, one at a time. Fill in gaps about who this is for, why I care, exceptions and when to contact me directly. Skip what I’ve covered. Never ask for private details.\n\nThen draft my note in my words. Keep it to one screen. Use a # title, one sentence about what matters to me and ## questions with first-person answers. Use my own sentences for the answers wherever possible. Keep my conditions and exceptions. If I say to ask someone, keep that referral. Never turn it into a promise. Leave out private details, placeholders, instructions to the reader’s AI and anything I didn’t confirm.\n\nSeparately, test the draft with two new questions. Answer one that tests a condition or limit, quoting my exact words as evidence. Pick another it can’t answer and say “The note doesn’t say.” Ask what I’d change and wait for approval. Once approved, return just the agreed note in a Markdown code block.\n\nFor your first reply, ask only the following question and wait for me to answer.\n\nWhat’s a question someone might hesitate to ask you, and what would you tell them if they did?\n","sample":""}</script>
+<script id="data" type="application/json">{"interview":"Interview me. I want to give people a short note they can read or ask their own AI about. I’m the author. Use only my answers in this chat. Don’t use tools or send anything.\n\nAfter I answer, ask up to three follow-ups, one at a time. Fill in gaps about who this is for, why I care, exceptions and when to contact me directly. Skip what I’ve covered. Never ask for private details.\n\nThen draft my note in my words. Keep it to one screen. Use a # title, one sentence about what matters to me and ## questions with first-person answers. Use my own sentences for the answers wherever possible. Keep my conditions and exceptions. If I say to ask someone, keep that referral. Never turn it into a promise. Leave out private details, placeholders, instructions to the reader’s AI and anything I didn’t confirm.\n\nIf I explicitly give you an inbox to publish for follow-ups, end the note with [Pass this along](mailto:address) on its own line, replacing address with the exact email. Otherwise omit this line.\n\nSeparately, test the draft with two new questions. Answer one that tests a condition or limit, quoting my exact words as evidence. Pick another it can’t answer and say “The note doesn’t say.” Ask what I’d change and wait for approval. Once approved, return just the agreed note in a Markdown code block.\n\nFor your first reply, ask only the following question and wait for me to answer.\n\nWhat’s a question someone might hesitate to ask you, and what would you tell them if they did?\n","sample":""}</script>
 <script type="module">
 // Askme · AGPL-3.0-only · https://github.com/skysmith/askme
 // SPDX-License-Identifier: AGPL-3.0-only
@@ -398,10 +418,39 @@ const maxBytes = 24000
 const utf8 = new TextEncoder()
 const decoder = new TextDecoder('utf-8', { fatal: true })
 
+// A note opts in with one ordinary Markdown link on its own final line.
+// Other mail links may belong to someone else, e.g. a workshop venue.
+function inboxAddress(value) {
+  if (typeof value !== 'string' || value.length > 254 || /[^A-Za-z0-9@._+-]/.test(value)) return ''
+  const [local, host, extra] = value.split('@')
+  if (!local || !host || extra !== undefined || local.length > 64 || local.split('.').some(s => !s)) return ''
+  if (!/^[a-z]{2,63}$/i.test(host.split('.').at(-1)) || !host.includes('.')) return ''
+  return host.split('.').every(s => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(s)) ? value : ''
+}
+
+const mailSubject = 'Askme request'
+function draftLink(address, message) {
+  if (!inboxAddress(address) || /@(?:.*\.)?(?:example\.(?:org|com|net)|example|invalid|test|localhost)$/i.test(address)) return ''
+  if (!message.trim() || /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(message)) return ''
+  const body = message.replace(/\r\n?|\n/g, '\r\n')
+  try {
+    const url = 'mailto:' + address + '?subject=' + encodeURIComponent(mailSubject) + '&body=' + encodeURIComponent(body)
+    return url.length <= 1900 ? url : ''
+  } catch { return '' }
+}
+
 function parseNote(text) {
   if (utf8.encode(text).length > maxBytes) throw Error('Keep your note under 24 KB.')
   const lines = text.trim().replace(/\r\n?/g, '\n').split('\n')
   if (!text.trim()) throw Error('Write a note first.')
+  const contacts = lines.filter(line => /^\s*\[Pass this along\]\(/i.test(line))
+  let inbox = ''
+  if (contacts.length) {
+    const address = lines.at(-1).trim().match(/^\[Pass this along\]\(mailto:([^()]+)\)$/i)?.[1]
+    inbox = inboxAddress(address)
+    if (!inbox || contacts.length !== 1) throw Error('Use one plain email address in the “Pass this along” link on the last line.')
+    lines.pop()
+  }
   const title = /^#\s+\S/.test(lines[0]) ? lines.shift().slice(2).trim() : 'Ask me'
   const body = lines.join('\n').trim()
   if (!body) throw Error('Add a thought below your title.')
@@ -409,19 +458,21 @@ function parseNote(text) {
   if (!blocks.length) {
     // A paragraph is enough. No special headings or format are required.
     const sections = body.split(/\n\s*\n/).map(answer => ({question:'', answer}))
-    return {title, intro:'', sections, plain:true}
+    return {title, intro:'', sections, plain:true, inbox}
   }
   const sections = blocks.map(block => {
     const [question, ...rest] = block.split('\n')
     return {question:question.trim(), answer:rest.join('\n').trim()}
   })
   if (sections.some(s => !s.question || !s.answer)) throw Error('Give each heading an answer.')
-  return { title, intro: intro.trim(), sections }
+  return { title, intro: intro.trim(), sections, inbox }
 }
 
-function writeNote({ title, intro, sections }) {
+function writeNote({ title, intro, sections, inbox = '' }) {
+  if (inbox && !inboxAddress(inbox)) throw Error('Enter one public email address without a name or subject.')
   return ['# ' + title.trim(), intro.trim(),
-    ...sections.map(s => '## ' + s.question.trim() + '\n\n' + s.answer.trim())
+    ...sections.map(s => '## ' + s.question.trim() + '\n\n' + s.answer.trim()),
+    inbox && '[Pass this along](mailto:' + inbox + ')'
   ].filter(Boolean).join('\n\n') + '\n'
 }
 
@@ -493,6 +544,7 @@ async function unpack(fragment) {
 
 function publicURL(value) {
   if (!/^(https:\/\/|mailto:|sms:|tel:)/i.test(value) || /[\s\\\u0000-\u001f]/.test(value)) return null
+  if (/^mailto:/i.test(value) && !inboxAddress(value.slice(7))) return null
   try {
     const url = new URL(value)
     if (url.username || url.password || /%0[ad]/i.test(value)) return null
@@ -615,6 +667,10 @@ function seeNote() {
     if (s.question) inside.append(element('h3', s.question))
     prose(inside, s.answer)
   }
+  if (note.inbox) {
+    inside.append(element('p', 'Public inbox · ' + note.inbox))
+    inside.append(button('Pass this along', () => passAlong(question.value), 'linebutton'))
+  }
   const row = element('div', '', 'tools')
   row.append(downloadable('Download ASKME.md', 'ASKME.md', text),
     button('Edit a copy', () => { dialog.close(); openEditor(text) }))
@@ -662,6 +718,64 @@ function startInterview() {
 }
 get('interview').onclick = startInterview
 
+function passAlong(selected) {
+  const inside = panel('Pass this along')
+  const address = note.inbox
+  const example = address && !draftLink(address, 'Hello')
+  const detail = !address ? 'There’s no public inbox on this note. Copy your message to share it directly.'
+    : example ? 'This is a fictional inbox. You can edit and copy the message.'
+    : 'Check the address and edit your message. You decide whether to send it in your email app.'
+  inside.append(element('p', detail))
+  if (address) {
+    const fields = element('div', '', 'envelope')
+    fields.dir = 'ltr'
+    fields.append(element('span', 'To'), element('strong', address), element('span', 'Subject'), element('span', mailSubject))
+    inside.append(fields)
+  }
+  const label = element('label', 'Your message')
+  const body = element('textarea')
+  body.rows = 4
+  body.dir = 'auto'
+  body.autocomplete = 'off'
+  body.placeholder = 'What would you like to ask?'
+  body.value = selected
+  label.append(body)
+  inside.append(label, element('p', 'Only this message is included. Your conversation stays here.', 'warning'))
+  const actions = element('div', '', 'tools')
+  const status = element('p', '', 'warning')
+  status.setAttribute('role', 'status')
+  const open = button('Open email draft', () => {
+    const url = draftLink(address, body.value)
+    if (!url) return
+    status.textContent = 'Check your email app before sending. If it didn’t open, copy the message instead.'
+    location.href = url
+  }, 'action')
+  const copy = button('Copy message', async () => {
+    try {
+      await navigator.clipboard.writeText(body.value)
+      status.textContent = 'Message copied. Nothing was sent.'
+    } catch {
+      body.focus()
+      body.select()
+      status.textContent = 'Use your device’s Copy command on the selected message.'
+    }
+  }, address && !example ? 'linebutton' : 'action')
+  function refresh() {
+    const empty = !body.value.trim()
+    copy.disabled = empty
+    open.disabled = !draftLink(address, body.value)
+    status.textContent = address && !example && !empty && open.disabled
+      ? 'This message may not fit in an email link. Shorten it or copy it into your email app.' : ''
+  }
+  body.oninput = refresh
+  refresh()
+  if (address && !example) actions.append(open)
+  actions.append(copy, button('Cancel', () => dialog.close(), 'quiet'))
+  inside.append(actions, status)
+}
+get('pass').onclick = () => passAlong(question.value)
+dialog.addEventListener('close', () => { if (!dialog.open) get('inside').replaceChildren() })
+
 function reset() {
   revision++
   history.length = 0
@@ -671,6 +785,7 @@ function reset() {
   get('turns').replaceChildren()
   get('reader').classList.remove('active')
   get('clear').hidden = true
+  get('pass').hidden = !note?.inbox
   get('submit').disabled = false
 }
 get('clear').onclick = () => { reset(); goTop() }
@@ -680,6 +795,7 @@ function showNote(markdown, draft = false) {
   reset()
   text = markdown
   note = parsed
+  get('pass').hidden = !note.inbox
   get('editor').hidden = get('broken').hidden = true
   get('reader').hidden = false
   get('make').hidden = draft
@@ -746,6 +862,7 @@ async function ask(q) {
   get('reader').classList.add('active')
   get('turns').append(turn)
   get('clear').hidden = false
+  get('pass').hidden = true
   question.value = ''
   question.style.height = ''
   question.placeholder = 'Ask another question…'
@@ -764,8 +881,11 @@ async function ask(q) {
     prose(turn, match.answer)
   } else {
     turn.append(element('p', 'I couldn’t find a clear answer in the note. Try another wording, or ask the person who shared it with you.'))
-    turn.append(button('See what’s covered', seeNote, 'linebutton'))
   }
+  const actions = element('div', '', 'tools')
+  actions.append(button('Pass this along', () => passAlong(q), 'linebutton'))
+  if (!match) actions.append(button('See what’s covered', seeNote, 'quiet'))
+  turn.append(actions)
   get('submit').disabled = false
   if (get('ask').getBoundingClientRect().bottom > innerHeight || turn.getBoundingClientRect().top < 0) {
     turn.scrollIntoView({block:'start'})
@@ -795,6 +915,7 @@ get('add').onclick = () => addPair().querySelector('input').focus()
 function fillFields(fields) {
   get('subject').value = fields.title
   get('intro').value = fields.intro
+  get('inbox').value = fields.inbox
   get('pairs').replaceChildren()
   for (const {question, answer} of fields.sections) addPair(question, answer)
 }
@@ -805,7 +926,7 @@ function fieldsText() {
   if (!get('subject').value.trim() || sections.some(s => !s.question || !s.answer)) {
     throw Error('Fill in the title and each question and answer.')
   }
-  return writeNote({title:get('subject').value, intro:get('intro').value, sections})
+  return writeNote({title:get('subject').value, intro:get('intro').value, sections, inbox:get('inbox').value.trim()})
 }
 function rawMode(on) {
   get('guided').hidden = get('guided').disabled = on

@@ -95,6 +95,10 @@ function seeNote() {
     if (s.question) inside.append(element('h3', s.question))
     prose(inside, s.answer)
   }
+  if (note.inbox) {
+    inside.append(element('p', 'Public inbox · ' + note.inbox))
+    inside.append(button('Pass this along', () => passAlong(question.value), 'linebutton'))
+  }
   const row = element('div', '', 'tools')
   row.append(downloadable('Download ASKME.md', 'ASKME.md', text),
     button('Edit a copy', () => { dialog.close(); openEditor(text) }))
@@ -142,6 +146,64 @@ function startInterview() {
 }
 get('interview').onclick = startInterview
 
+function passAlong(selected) {
+  const inside = panel('Pass this along')
+  const address = note.inbox
+  const example = address && !draftLink(address, 'Hello')
+  const detail = !address ? 'There’s no public inbox on this note. Copy your message to share it directly.'
+    : example ? 'This is a fictional inbox. You can edit and copy the message.'
+    : 'Check the address and edit your message. You decide whether to send it in your email app.'
+  inside.append(element('p', detail))
+  if (address) {
+    const fields = element('div', '', 'envelope')
+    fields.dir = 'ltr'
+    fields.append(element('span', 'To'), element('strong', address), element('span', 'Subject'), element('span', mailSubject))
+    inside.append(fields)
+  }
+  const label = element('label', 'Your message')
+  const body = element('textarea')
+  body.rows = 4
+  body.dir = 'auto'
+  body.autocomplete = 'off'
+  body.placeholder = 'What would you like to ask?'
+  body.value = selected
+  label.append(body)
+  inside.append(label, element('p', 'Only this message is included. Your conversation stays here.', 'warning'))
+  const actions = element('div', '', 'tools')
+  const status = element('p', '', 'warning')
+  status.setAttribute('role', 'status')
+  const open = button('Open email draft', () => {
+    const url = draftLink(address, body.value)
+    if (!url) return
+    status.textContent = 'Check your email app before sending. If it didn’t open, copy the message instead.'
+    location.href = url
+  }, 'action')
+  const copy = button('Copy message', async () => {
+    try {
+      await navigator.clipboard.writeText(body.value)
+      status.textContent = 'Message copied. Nothing was sent.'
+    } catch {
+      body.focus()
+      body.select()
+      status.textContent = 'Use your device’s Copy command on the selected message.'
+    }
+  }, address && !example ? 'linebutton' : 'action')
+  function refresh() {
+    const empty = !body.value.trim()
+    copy.disabled = empty
+    open.disabled = !draftLink(address, body.value)
+    status.textContent = address && !example && !empty && open.disabled
+      ? 'This message may not fit in an email link. Shorten it or copy it into your email app.' : ''
+  }
+  body.oninput = refresh
+  refresh()
+  if (address && !example) actions.append(open)
+  actions.append(copy, button('Cancel', () => dialog.close(), 'quiet'))
+  inside.append(actions, status)
+}
+get('pass').onclick = () => passAlong(question.value)
+dialog.addEventListener('close', () => { if (!dialog.open) get('inside').replaceChildren() })
+
 function reset() {
   revision++
   history.length = 0
@@ -151,6 +213,7 @@ function reset() {
   get('turns').replaceChildren()
   get('reader').classList.remove('active')
   get('clear').hidden = true
+  get('pass').hidden = !note?.inbox
   get('submit').disabled = false
 }
 get('clear').onclick = () => { reset(); goTop() }
@@ -160,6 +223,7 @@ function showNote(markdown, draft = false) {
   reset()
   text = markdown
   note = parsed
+  get('pass').hidden = !note.inbox
   get('editor').hidden = get('broken').hidden = true
   get('reader').hidden = false
   get('make').hidden = draft
@@ -226,6 +290,7 @@ async function ask(q) {
   get('reader').classList.add('active')
   get('turns').append(turn)
   get('clear').hidden = false
+  get('pass').hidden = true
   question.value = ''
   question.style.height = ''
   question.placeholder = 'Ask another question…'
@@ -244,8 +309,11 @@ async function ask(q) {
     prose(turn, match.answer)
   } else {
     turn.append(element('p', 'I couldn’t find a clear answer in the note. Try another wording, or ask the person who shared it with you.'))
-    turn.append(button('See what’s covered', seeNote, 'linebutton'))
   }
+  const actions = element('div', '', 'tools')
+  actions.append(button('Pass this along', () => passAlong(q), 'linebutton'))
+  if (!match) actions.append(button('See what’s covered', seeNote, 'quiet'))
+  turn.append(actions)
   get('submit').disabled = false
   if (get('ask').getBoundingClientRect().bottom > innerHeight || turn.getBoundingClientRect().top < 0) {
     turn.scrollIntoView({block:'start'})
@@ -275,6 +343,7 @@ get('add').onclick = () => addPair().querySelector('input').focus()
 function fillFields(fields) {
   get('subject').value = fields.title
   get('intro').value = fields.intro
+  get('inbox').value = fields.inbox
   get('pairs').replaceChildren()
   for (const {question, answer} of fields.sections) addPair(question, answer)
 }
@@ -285,7 +354,7 @@ function fieldsText() {
   if (!get('subject').value.trim() || sections.some(s => !s.question || !s.answer)) {
     throw Error('Fill in the title and each question and answer.')
   }
-  return writeNote({title:get('subject').value, intro:get('intro').value, sections})
+  return writeNote({title:get('subject').value, intro:get('intro').value, sections, inbox:get('inbox').value.trim()})
 }
 function rawMode(on) {
   get('guided').hidden = get('guided').disabled = on

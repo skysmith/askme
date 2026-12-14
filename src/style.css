@@ -24,6 +24,7 @@ button, .brand, footer a, #privacy {display: inline-flex; align-items: center; j
 button, a {transition: color .15s, background .15s, border-color .15s}
 button:hover, a:hover {color: var(--red)}
 button:disabled {cursor: wait; opacity: .65}
+dialog button:disabled {cursor: default; opacity: .5}
 a {color: inherit; text-underline-offset: 4px}
 .icon {width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none}
 :focus-visible {outline: 3px solid #9a702f; outline-offset: 4px}
@@ -83,6 +84,7 @@ footer .icon {width: 14px}
 .turn p, #inside p {white-space: pre-line; font-size: 17px; line-height: 1.58; margin: 8px 0 16px; max-width: 66ch}
 .turn p {font-size: 18px}
 .turn .quiet, .quiet {color: var(--faint)}
+.turn .tools {margin-top: 12px; gap: 10px 18px}
 .turn details {font-size: 14px; color: #454f59}
 summary {cursor: pointer}
 .turn details p {font-size: 16px}
@@ -91,6 +93,12 @@ summary {cursor: pointer}
 #editor > p {max-width: 100%}
 #editor .tools {margin: 13px 0 22px; justify-content: space-between}
 #editor .tools button {text-decoration: underline; text-underline-offset: 4px}
+.optional, #inboxHelp {font-size: 14px; color: var(--faint); font-weight: 400}
+.optional {margin-left: 5px}
+#inboxHelp {margin-top: -10px}
+.envelope {border-block: 1px solid var(--line); padding: 13px 0; display: grid; grid-template-columns: auto minmax(0,1fr); gap: 6px 18px; font-size: 15px}
+.envelope > :nth-child(odd) {color: var(--faint)}
+.envelope strong {user-select: all}
 input, textarea, #inside textarea {display: block; width: 100%; border-radius: 10px; color: var(--ink); padding: 11px 14px; background: #fffefa; border: 1px solid #cbcabc; margin-top: 6px; font-size: 16px; font-weight: 400; resize: vertical}
 fieldset {min-width: 0; border: none; padding: 0; margin: 0}
 label {display: block; font-weight: 550; font-size: 15px; margin: 18px 0}
@@ -111,6 +119,7 @@ dialog h3 {font-size: 18px; margin-top: 21px}
 #closeDialog {min-width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%}
 #inside textarea {margin-bottom: 20px; font-size: 16px; max-height: 26dvh}
 #inside .tools {margin-top: 12px}
+#inside .warning:empty {display: none}
 body:has(dialog[open]) {overflow: hidden}
 @media(max-width:760px) {
   #shell {width: calc(100% - 44px)}
@@ -159,6 +168,12 @@ body:has(dialog[open]) {overflow: hidden}
 }
 @media(max-height:680px) {
   #inside textarea {max-height: 18dvh}
+  dialog:has(.envelope) {padding: 15px}
+  dialog:has(.envelope) > .row {margin-bottom: 6px}
+  #inside:has(.envelope) p {margin: 8px 0; line-height: 1.35}
+  #inside:has(.envelope) label {margin: 10px 0}
+  #inside:has(.envelope) textarea {margin-bottom: 8px; max-height: 16dvh}
+  .envelope {padding: 6px 0; font-size: 14px; gap: 2px 12px}
 }
 @media(min-width:761px) {main:has(#demos:not([hidden])) {padding-top: 0}}
 @media(min-width:761px) and (max-height:850px) {

@@ -66,6 +66,7 @@
       <div id="choices"></div>
     </div>
     <div class="tools">
+      <button id="pass" hidden><svg class="icon"><use href="#open"/></svg>Pass this along</button>
       <button id="read"><svg class="icon"><use href="#book"/></svg>Read the full note</button>
       <button id="take"><svg class="icon"><use href="#copy"/></svg>Use your own AI</button>
       <button id="clear" hidden>Start over</button>
@@ -85,12 +86,14 @@
         <label>What do you want people to understand?<textarea id="intro" rows="3" placeholder="What matters to you, and why?" maxlength="1400"></textarea></label>
         <div id="pairs"></div>
         <button type="button" class="linebutton" id="add"><svg class="icon"><use href="#plus"/></svg>Add another question</button>
+        <label>Public inbox <span class="optional">Optional</span><input id="inbox" type="email" autocomplete="off" dir="ltr" maxlength="254" placeholder="ask@example.org" aria-describedby="inboxHelp"></label>
+        <p id="inboxHelp">For “Pass this along”. Anyone with your note can see this address. Use a separate inbox you control.</p>
       </fieldset>
       <fieldset id="plain" hidden disabled>
         <label>Plain text or Markdown<textarea id="raw" rows="11" required spellcheck="false" placeholder="Paste a few sentences. Use a # title and ## questions if you want suggested questions."></textarea></label>
         <label class="filelink">Open a Markdown file<input type="file" id="file" accept=".md,.txt,text/plain,text/markdown"></label>
       </fieldset>
-      <p class="warning">Anyone with your link can read, change a copy of, or forward the entire note. Leave out private details, addresses and access codes. Drafts stay in this tab until you leave.</p>
+      <p class="warning">Anyone with your link can read, change a copy of, or forward the entire note. Leave out private details, home addresses and access codes. Drafts stay in this tab until you leave.</p>
       <div id="error" role="alert"></div>
       <button class="action">Preview your page <svg class="icon"><use href="#arrow"/></svg></button>
     </form>

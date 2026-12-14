@@ -4,10 +4,39 @@ export const maxBytes = 24000
 const utf8 = new TextEncoder()
 const decoder = new TextDecoder('utf-8', { fatal: true })
 
+// A note opts in with one ordinary Markdown link on its own final line.
+// Other mail links may belong to someone else, e.g. a workshop venue.
+export function inboxAddress(value) {
+  if (typeof value !== 'string' || value.length > 254 || /[^A-Za-z0-9@._+-]/.test(value)) return ''
+  const [local, host, extra] = value.split('@')
+  if (!local || !host || extra !== undefined || local.length > 64 || local.split('.').some(s => !s)) return ''
+  if (!/^[a-z]{2,63}$/i.test(host.split('.').at(-1)) || !host.includes('.')) return ''
+  return host.split('.').every(s => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(s)) ? value : ''
+}
+
+export const mailSubject = 'Askme request'
+export function draftLink(address, message) {
+  if (!inboxAddress(address) || /@(?:.*\.)?(?:example\.(?:org|com|net)|example|invalid|test|localhost)$/i.test(address)) return ''
+  if (!message.trim() || /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(message)) return ''
+  const body = message.replace(/\r\n?|\n/g, '\r\n')
+  try {
+    const url = 'mailto:' + address + '?subject=' + encodeURIComponent(mailSubject) + '&body=' + encodeURIComponent(body)
+    return url.length <= 1900 ? url : ''
+  } catch { return '' }
+}
+
 export function parseNote(text) {
   if (utf8.encode(text).length > maxBytes) throw Error('Keep your note under 24 KB.')
   const lines = text.trim().replace(/\r\n?/g, '\n').split('\n')
   if (!text.trim()) throw Error('Write a note first.')
+  const contacts = lines.filter(line => /^\s*\[Pass this along\]\(/i.test(line))
+  let inbox = ''
+  if (contacts.length) {
+    const address = lines.at(-1).trim().match(/^\[Pass this along\]\(mailto:([^()]+)\)$/i)?.[1]
+    inbox = inboxAddress(address)
+    if (!inbox || contacts.length !== 1) throw Error('Use one plain email address in the “Pass this along” link on the last line.')
+    lines.pop()
+  }
   const title = /^#\s+\S/.test(lines[0]) ? lines.shift().slice(2).trim() : 'Ask me'
   const body = lines.join('\n').trim()
   if (!body) throw Error('Add a thought below your title.')
@@ -15,19 +44,21 @@ export function parseNote(text) {
   if (!blocks.length) {
     // A paragraph is enough. No special headings or format are required.
     const sections = body.split(/\n\s*\n/).map(answer => ({question:'', answer}))
-    return {title, intro:'', sections, plain:true}
+    return {title, intro:'', sections, plain:true, inbox}
   }
   const sections = blocks.map(block => {
     const [question, ...rest] = block.split('\n')
     return {question:question.trim(), answer:rest.join('\n').trim()}
   })
   if (sections.some(s => !s.question || !s.answer)) throw Error('Give each heading an answer.')
-  return { title, intro: intro.trim(), sections }
+  return { title, intro: intro.trim(), sections, inbox }
 }
 
-export function writeNote({ title, intro, sections }) {
+export function writeNote({ title, intro, sections, inbox = '' }) {
+  if (inbox && !inboxAddress(inbox)) throw Error('Enter one public email address without a name or subject.')
   return ['# ' + title.trim(), intro.trim(),
-    ...sections.map(s => '## ' + s.question.trim() + '\n\n' + s.answer.trim())
+    ...sections.map(s => '## ' + s.question.trim() + '\n\n' + s.answer.trim()),
+    inbox && '[Pass this along](mailto:' + inbox + ')'
   ].filter(Boolean).join('\n\n') + '\n'
 }
 
@@ -99,6 +130,7 @@ export async function unpack(fragment) {
 
 export function publicURL(value) {
   if (!/^(https:\/\/|mailto:|sms:|tel:)/i.test(value) || /[\s\\\u0000-\u001f]/.test(value)) return null
+  if (/^mailto:/i.test(value) && !inboxAddress(value.slice(7))) return null
   try {
     const url = new URL(value)
     if (url.username || url.password || /%0[ad]/i.test(value)) return null
