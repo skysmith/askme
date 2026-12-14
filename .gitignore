@@ -1,0 +1,8 @@
+# Only include reviewed, public material.
+.env*
+.DS_Store
+node_modules/
+private/
+*.local.md
+*.log
+PROJECT.md
