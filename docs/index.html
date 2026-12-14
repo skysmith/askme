@@ -819,6 +819,7 @@ function standalone() {
 function shareBase() {
   // Local previews and downloaded copies can share through the public static reader.
   if (location.protocol === 'https:' && !['localhost','127.0.0.1','[::1]'].includes(location.hostname)) {
+    if (sample) return new URL('../', location.href).href
     return location.origin + location.pathname
   }
   return 'https://skysmith.github.io/askme/'
